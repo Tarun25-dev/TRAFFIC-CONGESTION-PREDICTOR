@@ -13,8 +13,8 @@ Based on our IEEE ICSEDIS 2026 paper: *"Traffic Congestion Level Prediction Usin
 
 ## Demo
 
-- [VIDEO 1 TITLE](URL-1)
-- [VIDEO 2 TITLE](URL-2)
+- [Execution Video](URL-1)
+- [Server Setup Video](URL-2)
 
 ## Dataset
 
