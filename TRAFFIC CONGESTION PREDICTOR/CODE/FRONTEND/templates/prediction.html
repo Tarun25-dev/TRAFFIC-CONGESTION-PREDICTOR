@@ -1,0 +1,220 @@
+    <!-- templates/prediction.html -->
+    {% extends "base.html" %}
+    {% block title %}Predict Traffic - Traffic Congestion Predictor{% endblock %}
+
+    {% block content %}
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-11">
+                <div class="text-center mb-5">
+                    <h1 class="display-5 fw-bold text-primary">Predict Traffic Congestion</h1>
+                    <p class="lead text-muted">Select date, time, weather, and events to get accurate prediction</p>
+                </div>
+
+                <form method="POST" id="predictionForm">
+                    <!-- DATE CALENDAR -->
+                    <div class="card shadow-sm mb-4 border-start border-primary border-5">
+                        <div class="card-header bg-primary text-white">
+                            <h4 class="mb-0">Select Date</h4>
+                        </div>
+                        <div class="card-body text-center">
+                            <div class="col-md-6 mx-auto">
+                                <input type="text" name="selected_date" class="form-control form-control-lg flatpickr" 
+                                    placeholder="Click to pick date" required>
+                                <small class="text-muted">Date affects traffic patterns</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TEMPORAL FEATURES -->
+                    <div class="card shadow-sm mb-4 border-start border-info border-5">
+                        <div class="card-header bg-info text-white">
+                            <h4 class="mb-0">Day & Time</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-4">
+                                <div class="col-md-4">
+                                    <label class="form-label fw-bold">Weekday (0=Mon → 6=Sun)</label>
+                                    <input type="number" name="weekday" class="form-control" min="0" max="6" value="2" required>
+                                </div>
+                                <div class="col-md-8">
+                                    <label class="form-label fw-bold">Time of Day</label>
+                                    <div class="row g-3">
+                                        <div class="col-6 col-md-4">
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="checkbox" name="is_peak_morning" id="peakMorning">
+                                                <label class="form-check-label" for="peakMorning">Peak Morning</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-6 col-md-4">
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="checkbox" name="is_peak_evening" id="peakEvening">
+                                                <label class="form-check-label" for="peakEvening">Peak Evening</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-6 col-md-4">
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="checkbox" name="is_lunch_hour" id="lunch">
+                                                <label class="form-check-label" for="lunch">Lunch Hour</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-6 col-md-4">
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="checkbox" name="is_night">
+                                                <label class="form-check-label" for="night">Night</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-6 col-md-4">
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="checkbox" name="is_business_hours">
+                                                <label class="form-check-label">Business Hours</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-6 col-md-4">
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="checkbox" name="is_weekend">
+                                                <label class="form-check-label">Weekend</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-check form-switch mt-3">
+                                        <input class="form-check-input" type="checkbox" name="is_holiday">
+                                        <label class="form-check-label fw-bold">Public Holiday</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- WEATHER -->
+                    <div class="card shadow-sm mb-4 border-start border-success border-5">
+                        <div class="card-header bg-success text-white">
+                            <h4 class="mb-0">Weather</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-4">
+                                <div class="col-md-4"><label>Temperature (°C)</label><input type="number" step="0.1" name="temperature" class="form-control" value="28.0" required></div>
+                                <div class="col-md-4"><label>Humidity (%)</label><input type="number" name="humidity" class="form-control" value="70" required></div>
+                                <div class="col-md-4"><label>Rainfall (mm)</label><input type="number" step="0.1" name="rainfall" class="form-control" value="0.0" required></div>
+                                <div class="col-md-4"><label>Wind Speed (km/h)</label><input type="number" step="0.1" name="wind_speed" class="form-control" value="15.0" required></div>
+                                <div class="col-md-4"><label>Pressure (hPa)</label><input type="number" step="0.1" name="pressure" class="form-control" value="1010.0" required></div>
+                                <div class="col-md-4"><label">Visibility (km)</label><input type="number" step="0.1" name="visibility" class="form-control" value="10.0" required></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- EVENTS -->
+                    <div class="card shadow-sm mb-4 border-start border-warning border-5">
+                        <div class="card-header bg-warning text-dark">
+                            <h4 class="mb-0">Events & Holidays</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <label for="holiday_description" class="form-label fw-bold text-danger">
+                                        Holiday Description
+                                    </label>
+                                    <select class="form-select form-select-lg shadow-sm" id="holiday_description" name="holiday_description" required>
+                                        <option value="holiday_No Holiday" selected>No Holiday</option>
+                                        <option value="holiday_Buddha Purnima">Buddha Purnima</option>
+                                        <option value="holiday_Christmas">Christmas</option>
+                                        <option value="holiday_Diwali">Diwali</option>
+                                        <option value="holiday_Dussehra">Dussehra</option>
+                                        <option value="holiday_Eid-ul-Adha">Eid-ul-Adha</option>
+                                        <option value="holiday_Eid-ul-Fitr">Eid-ul-Fitr</option>
+                                        <option value="holiday_Gandhi Jayanti">Gandhi Jayanti</option>
+                                        <option value="holiday_Good Friday">Good Friday</option>
+                                        <option value="holiday_Guru Nanak Jayanti">Guru Nanak Jayanti</option>
+                                        <option value="holiday_Holi">Holi</option>
+                                        <option value="holiday_Independence Day">Independence Day</option>
+                                        <option value="holiday_Janmashtami">Janmashtami</option>
+                                        <option value="holiday_Karnataka Rajyotsava">Karnataka Rajyotsava</option>
+                                        <option value="holiday_Maha Shivaratri">Maha Shivaratri</option>
+                                        <option value="holiday_Mahavir Jayanti">Mahavir Jayanti</option>
+                                        <option value="holiday_Milad-un-Nabi">Milad-un-Nabi</option>
+                                        <option value="holiday_Muharram">Muharram</option>
+                                        <option value="holiday_New Year's Day">New Year's Day</option>
+                                        <option value="holiday_Ram Navami">Ram Navami</option>
+                                        <option value="holiday_Republic Day">Republic Day</option>
+                                    </select>
+                                    <small class="text-muted">Select public holiday if applicable</small>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="combined_event_label" class="form-label fw-bold text-purple">
+                                        Local Event / Festival
+                                    </label>
+                                    <select class="form-select form-select-lg shadow-sm" id="combined_event_label" name="combined_event_label" required>
+                                        <option value="event_No Event" selected>No Event</option>
+                                        <option value="event_Adobe Developers Live Bangalore">Adobe Developers Live Bangalore</option>
+                                        <option value="event_BLR Hubba Festival">BLR Hubba Festival</option>
+                                        <option value="event_Bangalore Literature Festival">Bangalore Literature Festival</option>
+                                        <option value="event_Bangalore Shorts Film Festival">Bangalore Shorts Film Festival</option>
+                                        <option value="event_Bengaluru Open">Bengaluru Open</option>
+                                        <option value="event_Comic Con India Bengaluru">Comic Con India Bengaluru</option>
+                                        <option value="event_TCS World 10K">TCS World 10K</option>
+                                        <option value="event_Ugadi / Gudi Padava">Ugadi / Gudi Padava</option>
+                                    </select>
+                                    <small class="text-muted">Select major city event if occurring</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MODEL SELECTION -->
+                    <div class="card shadow-sm mb-5 border-start border-info border-5">
+                        <div class="card-header bg-info text-white">
+                            <h4 class="mb-0">Choose Prediction Model</h4>
+                        </div>
+                        <div class="card-body text-center">
+                            <div class="row justify-content-center">
+                                <div class="col-md-5">
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="model_choice" id="xgb" value="xgboost" checked>
+                                        <label class="form-check-label fw-bold text-success" for="xgb">
+                                            XGBoost (99% Accuracy - Recommended)
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-5">
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="model_choice" id="rf" value="randomforest">
+                                        <label class="form-check-label fw-bold text-info" for="rf">
+                                            Random Forest (99% Accuracy)
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="text-center my-5">
+                        <button type="submit" name="predict_type" value="single" 
+                                class="btn btn-primary btn-lg px-5 me-4 shadow-lg">
+                            <i class="fas fa-play"></i> Predict Single Day
+                        </button>
+                        <button type="submit" name="predict_type" value="weekly" 
+                                class="btn btn-success btn-lg px-5 shadow-lg">
+                            <i class="fas fa-calendar-week"></i> 7-Day Forecast
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- FLATPCIKR CALENDAR -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script>
+    flatpickr(".flatpickr", {
+            dateFormat: "Y-m-d",
+            defaultDate: "today",
+            minDate: "2019-01-01",
+            maxDate: "2028-12-31"
+        });
+    </script>
+    {% endblock %}

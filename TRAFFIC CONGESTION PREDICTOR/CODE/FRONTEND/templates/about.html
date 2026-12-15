@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1>About Traffic Congestion Prediction</h1>
+        
+        <div class="card mt-4">
+            <div class="card-body">
+                <h3>Project Overview</h3>
+                <p>
+                    This application predicts traffic congestion levels using machine learning models 
+                    based on temporal, weather, and event-based features. The system helps in 
+                    anticipating traffic conditions to enable better route planning and traffic management.
+                </p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-body">
+                <h3>Features Used</h3>
+                <div class="row">
+                    <div class="col-md-4">
+                        <h5>Temporal Features</h5>
+                        <ul>
+                            <li>Weekday</li>
+                            <li>Weekend status</li>
+                            <li>Peak hours (morning/evening)</li>
+                            <li>Lunch hours</li>
+                            <li>Night time</li>
+                            <li>Business hours</li>
+                            <li>Holiday status</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h5>Weather Features</h5>
+                        <ul>
+                            <li>Temperature</li>
+                            <li>Humidity</li>
+                            <li>Rainfall</li>
+                            <li>Wind Speed</li>
+                            <li>Pressure</li>
+                            <li>Visibility</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h5>Event Features</h5>
+                        <ul>
+                            <li>Local events</li>
+                            <li>Festival weeks</li>
+                            <li>Holiday descriptions</li>
+                            <li>Combined event labels</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-body">
+                <h3>Machine Learning Models</h3>
+                <p>
+                    The application uses two powerful ensemble learning algorithms:
+                </p>
+                <ul>
+                    <li><strong>XGBoost</strong>: Extreme Gradient Boosting - known for its performance and speed</li>
+                    <li><strong>Random Forest</strong>: Ensemble of decision trees - robust and less prone to overfitting</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-body">
+                <h3>Technology Stack</h3>
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>Backend</h5>
+                        <ul>
+                            <li>Python Flask Framework</li>
+                            <li>MySQL Database</li>
+                            <li>Scikit-learn & XGBoost</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Frontend</h5>
+                        <ul>
+                            <li>HTML5</li>
+                            <li>CSS3</li>
+                            <li>JavaScript</li>
+                            <li>Bootstrap 5</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,168 @@
+<!-- templates/home_public.html -->
+{% extends "base.html" %}
+{% block title %}Traffic Congestion Predictor - Beat Bangalore Traffic{% endblock %}
+
+{% block content %}
+<!-- HERO SECTION - FIXED TEXT VISIBILITY -->
+<section class="position-relative overflow-hidden" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 92vh; display: flex; align-items: center;">
+    <!-- Overlay for better text readability -->
+    <div class="position-absolute top-0 start-0 w-100 h-100" style="background: rgba(0,0,0,0.45);"></div>
+    
+    <div class="container-container position-relative text-white">
+        <div class="row align-items-center">
+            <div class="col-lg-6 pe-lg-5">
+                <h1 class="display-2 fw-bold mb-4 text-shadow">
+                    Beat  Traffic<br>
+                    <span class="text-warning text-shadow">Before It Beats You</span>
+                </h1>
+                <p class="lead fs-3 mb-4 opacity-95 text-shadow">
+                    AI-powered traffic prediction using real-time weather, events, holidays.
+                </p>
+
+                <div class="d-flex flex-wrap gap-3 mb-4">
+                    <a href="{{ url_for('register') }}" class="btn btn-warning btn-lg px-5 py-3 fw-bold shadow-lg hover-lift">
+                        Get Started FREE
+                    </a>
+                    <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg px-5 py-3 fw-bold hover-lift">
+                        Login
+                    </a>
+                </div>
+                
+            </div>
+            
+            <div class="col-lg-6 text-center mt-5 mt-lg-0">
+                <div class="hero-image-wrapper">
+                    <img src="{{ url_for('static', filename='images/traffic.jpg') }}" 
+                         onerror="this.src='https://images.unsplash.com/photo-1495020688397-0e36c9d5c331?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80'"
+                         alt="Bangalore Traffic" 
+                         class="img-fluid rounded-4 shadow-2xl border border-5 border-white"
+                         style="max-height: 520px; object-fit: cover;">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES SECTION -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold text-primary"></h2>
+            <p class="lead text-muted">No more guessing. Know before you go.</p>
+        </div>
+        
+        <div class="row g-5">
+            <div class="col-md-4">
+                <div class="text-center p-4 hover-card">
+                    <div class="icon-circle bg-primary text-white mb-4">
+                        <i class="fas fa-brain fa-3x"></i>
+                    </div>
+                    <h4 class="fw-bold text-primary">Smart AI Engine</h4>
+                    <p class="text-muted fs-5">XGBoost model trained on real Bangalore traffic patterns with 99%+ accuracy</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="text-center p-4 hover-card">
+                    <div class="icon-circle bg-success text-white mb-4">
+                        <i class="fas fa-map-marked-alt fa-3x"></i>
+                    </div>
+                    <h4 class="fw-bold text-success"> Location </h4>
+                    <p class="text-muted fs-5">See your exact position on  most congested routes</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="text-center p-4 hover-card">
+                    <div class="icon-circle bg-warning text-dark mb-4">
+                        <i class="fas fa-calendar-check fa-3x"></i>
+                    </div>
+                    <h4 class="fw-bold text-warning">Event & Holiday Smart</h4>
+                    <p class="text-muted fs-5">Automatically detects Diwali, protests, cricket matches, and roadworks</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- FINAL CTA -->
+<section class="py-5 text-white" style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);">
+    <div class="container text-center py-5">
+        <h2 class="display-3 fw-bold mb-4">Stop Getting Stuck in Traffic</h2>
+        <p class="lead fs-3 mb-5 opacity-90">Join 10,000+ commuters who leave home smarter</p>
+        
+        <div class="mb-5">
+            <a href="{{ url_for('register') }}" class="btn btn-warning btn-lg px-7 py-4 fw-bold fs-4 shadow-lg hover-lift">
+                Start Predicting FREE → 
+            </a>
+        </div>
+        
+        <p class="fs-5 opacity-75">
+            <i class="fas fa-check"></i> No credit card required • 
+            <i class="fas fa-check"></i> Takes 30 seconds • 
+            <i class="fas fa-check"></i> Instant access
+        </p>
+    </div>
+</section>
+{% endblock %}
+
+{% block styles %}
+<style>
+    .text-shadow {
+        text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+    }
+    
+    .hero-image-wrapper {
+        background: rgba(255,255,255,0.1);
+        padding: 20px;
+        border-radius: 20px;
+        backdrop-filter: blur(10px);
+        display: inline-block;
+    }
+    
+    .icon-circle {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    
+    .hover-card, .hover-lift {
+        transition: all 0.4s ease;
+    }
+    
+    .hover-card:hover, .hover-lift:hover {
+        transform: translateY(-15px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.2) !important;
+    }
+    
+    .btn-warning {
+        background: linear-gradient(45deg, #ffc107, #ff8f00);
+        border: none;
+    }
+    
+    .btn-warning:hover {
+        background: linear-gradient(45deg, #ff8f00, #f57c00) !important;
+        transform: translateY(-3px);
+    }
+    
+    .card {
+        border-radius: 15px;
+        overflow: hidden;
+    }
+    
+    @media (max-width: 768px) {
+        .display-2 {
+            font-size: 2.5rem;
+        }
+        .lead.fs-3 {
+            font-size: 1.3rem !important;
+        }
+    }
+</style>
+{% endblock %}

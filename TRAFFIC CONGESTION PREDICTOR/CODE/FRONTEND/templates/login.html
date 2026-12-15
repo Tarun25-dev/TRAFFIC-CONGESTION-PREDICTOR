@@ -1,0 +1,51 @@
+<!-- templates/login.html -->
+{% extends "base.html" %}
+
+{% block style %}
+<style>
+    html {
+        height: 100%;
+    }
+    
+    body {
+        margin: 0;
+        padding-top: 80px;  /* Keep space for fixed navbar */
+        min-height: 100vh;
+        background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.85)),
+                    url('{{ url_for("static", filename="images/images2.jpg") }}') center/cover no-repeat fixed;
+        background-size: cover;
+        background-attachment: fixed;
+    }
+    
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center min-vh-100 align-items-center">
+    <div class="col-md-5">
+        <div class="card shadow-lg">
+            <div class="card-header bg-primary text-white text-center py-4">
+                <h3>Welcome Back!</h3>
+                <p class="mb-0">Login to access Traffic Prediction System</p>
+            </div>
+            <div class="card-body p-5">
+                <form method="POST">
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Username</label>
+                        <input type="text" name="username" class="form-control form-control-lg" required autofocus>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Password</label>
+                        <input type="password" name="password" class="form-control form-control-lg" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg w-100">Login</button>
+                </form>
+
+                <div class="text-center mt-4">
+                    <p>Don't have an account? <a href="{{ url_for('register') }}" class="text-decoration-none">Register here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

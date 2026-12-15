@@ -1,0 +1,177 @@
+<!-- templates/model_algo.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row mb-5">
+        <div class="col-12 text-center">
+            <h1 class="display-5 fw-bold text-primary">
+                Model Performance Comparison
+            </h1>
+            <p class="lead text-muted">
+                Evaluation of different machine learning algorithms on traffic congestion prediction
+            </p>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <!-- XGBoost Card -->
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-lg h-100 border-start border-success border-5">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">
+                        XGBoost (Best Model)
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-4">
+                        <h2 class="text-success fw-bold">99.0%</h2>
+                        <p class="text-muted">Overall Accuracy</p>
+                    </div>
+                    <h6 class="fw-bold text-success">Class-wise Performance:</h6>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>LOW Traffic</span>
+                            <strong>Precision: 94% • Recall: 89% • F1: 92%</strong>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>MEDIUM Traffic</span>
+                            <strong>Precision: 100% • Recall: 100% • F1: 100%</strong>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>HIGH Traffic</span>
+                            <strong>Precision: 98% • Recall: 99% • F1: 99%</strong>
+                        </li>
+                    </ul>
+                    <div class="mt-4">
+                        <h6>Why XGBoost Excels:</h6>
+                        <ul>
+                            <li>Gradient boosting handles imbalanced data well</li>
+                            <li>Built-in regularization prevents overfitting</li>
+                            <li>Excellent handling of mixed feature types</li>
+                            <li>Fast prediction speed</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Random Forest Card -->
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-lg h-100 border-start border-info border-5">
+                <div class="card-header bg-info text-white">
+                    <h4 class="mb-0">
+                        Random Forest (Very Strong)
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-4">
+                        <h2 class="text-info fw-bold">99.0%</h2>
+                        <p class="text-muted">Overall Accuracy</p>
+                    </div>
+                    <h6 class="fw-bold text-info">Class-wise Performance:</h6>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>LOW Traffic</span>
+                            <strong>Precision: 96% • Recall: 84% • F1: 89%</strong>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>MEDIUM Traffic</span>
+                            <strong>Precision: 100% • Recall: 99% • F1: 100%</strong>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>HIGH Traffic</span>
+                            <strong>Precision: 97% • Recall: 99% • F1: 98%</strong>
+                        </li>
+                    </ul>
+                    <div class="mt-4">
+                        <h6>Why Random Forest is Great:</h6>
+                        <ul>
+                            <li>Robust to outliers and noise</li>
+                            <li>Provides feature importance</li>
+                            <li>Naturally handles non-linear patterns</li>
+                            <li>Less prone to overfitting than single trees</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Weak Models Summary -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100 border-start border-warning border-5">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0">SVM & Logistic Regression</h5>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-3">
+                        <h3 class="text-warning fw-bold">Only 61.8%</h3>
+                        <p class="text-muted">Poor performance</p>
+                    </div>
+                    <p class="text-danger">
+                        <strong>Not suitable</strong> for this dataset
+                    </p>
+                    <ul class="text-muted small">
+                        <li>Failed to detect LOW and HIGH traffic classes</li>
+                        <li>Only predicted MEDIUM traffic (majority class)</li>
+                        <li>Suffers from class imbalance</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card border-0 shadow h-100 bg-gradient" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white;">
+                <div class="card-body text-center d-flex flex-column justify-content-center">
+                    <h1 class="display-4 fw-bold">99%</h1>
+                    <h4>Final Accuracy Achieved!</h4>
+                    <p class="lead">Both XGBoost and Random Forest deliver <strong>near-perfect</strong> predictions</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Final Recommendation -->
+    <div class="card border-0 shadow-lg bg-success text-white">
+        <div class="card-body text-center py-5">
+            <h2 class="fw-bold mb-4">
+                Final Recommendation
+            </h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <p class="lead mb-4">
+                        Use <strong class="text-warning">XGBoost</strong> as the primary model for highest accuracy,
+                        especially in detecting rare LOW traffic conditions.
+                    </p>
+                    <p class="lead">
+                        Random Forest is an excellent alternative with nearly identical performance
+                        and better interpretability.
+                    </p>
+                    <div class="mt-4">
+                        <span class="badge bg-light text-success fs-5 px-4 py-3">
+                            XGBoost + Random Forest = Best Choice
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block styles %}
+<style>
+    .border-start.border-5 {
+        border-left-width: 8px !important;
+    }
+    .card:hover {
+        transform: translateY(-5px);
+        transition: all 0.3s ease;
+    }
+    .bg-gradient {
+        background: linear-gradient(135deg, #667eea, #764ba2) !important;
+    }
+</style>
+{% endblock %}

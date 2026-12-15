@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>My Live Location</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { primary: '#4361ee' } } }
+        }
+    </script>
+
+    <!-- Leaflet + Font Awesome -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .navbar-custom {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        #map {
+            height: 70vh !important;
+            min-height: 500px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        .pulse { animation: pulse 2s infinite; }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(67, 97, 238, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(67, 97, 238, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(67, 97, 238, 0); }
+        }
+        .nav-link {
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .nav-link:hover { color: #fbbf24 !important; transform: scale(1.1); }
+    </style>
+</head>
+<body class="text-white">
+
+    <!-- NAVBAR - NOW ALL BUTTONS WORK! -->
+    <nav class="navbar-custom fixed-top z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <img src="https://via.placeholder.com/50/4361ee/ffffff?text=TP" alt="Logo" class="h-12 rounded-lg shadow-lg">
+                <h1 class="text-3xl font-bold">Traffic Predictor</h1>
+            </div>
+
+            <div class="hidden md:flex space-x-10 text-lg font-medium">
+                <a onclick="goTo('dashboard')"      class="nav-link hover:text-yellow-300"><i class="fas fa-tachometer-alt mr-2"></i>Dashboard</a>
+                <a onclick="goTo('prediction')"     class="nav-link hover:text-yellow-300"><i class="fas fa-brain mr-2"></i>Prediction</a>
+                <a class="nav-link text-yellow-300 font-bold"><i class="fas fa-map-marked-alt mr-2"></i>Live Location</a>
+                <a onclick="goTo('history')"        class="nav-link hover:text-yellow-300"><i class="fas fa-history mr-2"></i>History</a>
+                <a onclick="goTo('about')"          class="nav-link hover:text-yellow-300"><i class="fas fa-info-circle mr-2"></i>About</a>
+            </div>
+
+            <button onclick="logout()" class="bg-white/20 hover:bg-white/30 px-6 py-3 rounded-full backdrop-blur transition font-medium">
+                <i class="fas fa-sign-out-alt mr-2"></i>Logout
+            </button>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="container mx-auto px-4 pt-32 max-w-6xl">
+        <div class="text-center mb-12">
+            <h1 class="text-6xl font-bold mb-4">Your Live Location</h1>
+            <p class="text-2xl opacity-90">Real-time GPS tracking with high accuracy</p>
+        </div>
+
+        <div class="text-center mb-10">
+            <button onclick="getMyLocation()" id="locateBtn"
+                    class="bg-white text-primary font-bold text-2xl px-14 py-7 rounded-full shadow-2xl hover:scale-105 transition transform pulse">
+                Locate Me
+            </button>
+        </div>
+
+        <div id="map"></div>
+
+        <div id="info" class="mt-12 text-center hidden">
+            <div class="bg-white/20 backdrop-blur-xl rounded-3xl p-10 inline-block shadow-2xl border border-white/30">
+                <h2 class="text-4xl font-bold mb-6">You Are Here!</h2>
+                <div class="text-2xl space-y-4">
+                    <p>Latitude:  <span id="lat" class="font-mono text-yellow-300">—</span></p>
+                    <p>Longitude: <span id="lng" class="font-mono text-yellow-300">—</span></p>
+                    <p>Accuracy:  <span id="acc" class="font-mono text-green-300">—</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script>
+        let map = null;
+        let marker = null;
+
+        // NAVIGATION FUNCTIONS - NOW WORKING!
+        function goTo(page) {
+            const routes = {
+                'dashboard': '/dashboard',
+                'prediction': '/prediction',
+                'history': '/prediction_history',
+                'about': '/about'
+            };
+            window.location.href = routes[page] || '/';
+        }
+
+        function logout() {
+            if (confirm("Are you sure you want to logout?")) {
+                window.location.href = '/logout';
+            }
+        }
+
+        function getMyLocation() {
+            const btn = document.getElementById("locateBtn");
+            btn.innerHTML = "Finding you...";
+            btn.disabled = true;
+
+            if (!navigator.geolocation) {
+                alert("Geolocation not supported!");
+                btn.innerHTML = "Locate Me";
+                btn.disabled = false;
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(
+                pos => {
+                    const lat = pos.coords.latitude;
+                    const lng = pos.coords.longitude;
+                    const acc = Math.round(pos.coords.accuracy);
+
+                    document.getElementById("lat").textContent = lat.toFixed(6);
+                    document.getElementById("lng").textContent = lng.toFixed(6);
+                    document.getElementById("acc").textContent = `±${acc} m`;
+                    document.getElementById("info").classList.remove("hidden");
+
+                    if (!map) {
+                        map = L.map('map').setView([lat, lng], 17);
+                        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; OpenStreetMap'
+                        }).addTo(map);
+                    } else {
+                        map.setView([lat, lng], 17);
+                    }
+
+                    if (marker) map.removeLayer(marker);
+                    marker = L.marker([lat, lng]).addTo(map)
+                        .bindPopup(`<b>You Are Here!</b>`)
+                        .openPopup();
+
+                    L.circle([lat, lng], { radius: acc, color: '#4361ee', fillOpacity: 0.2 }).addTo(map);
+
+                    btn.innerHTML = "Update Location";
+                    btn.disabled = false;
+                },
+                () => {
+                    alert("Location denied! Please allow permission.");
+                    btn.innerHTML = "Try Again";
+                    btn.disabled = false;
+                },
+                { enableHighAccuracy: true, timeout: 10000 }
+            );
+        }
+    </script>
+</body>
+</html>
